@@ -1,0 +1,6 @@
+Deliveries = COUNTROWS(fact_deliveries)
+Discrepancy Lines = CALCULATE(COUNTROWS(fact_deliveries),fact_deliveries[discrepancy_qty]<>0)
+Discrepancy Rate % = DIVIDE([Discrepancy Lines],[Deliveries])
+Value at Risk = SUM(fact_deliveries[value_at_risk_gbp])
+Open Value at Risk = CALCULATE([Value at Risk],fact_deliveries[status]="Open")
+ASN Accuracy % = 1-[Discrepancy Rate %]
